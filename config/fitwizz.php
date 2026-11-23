@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 return [
     // Default UI language when neither the session nor the user chose one (independent of APP_LOCALE).
-    'default_locale' => env('FITWISE_LOCALE', 'ar'),
+    'default_locale' => env('FITWIZZ_LOCALE', 'ar'),
 
     // Provisioned by RoleAndPermissionSeeder (replaces config/marketplace.php).
     'super_admin' => [
-        'name' => env('SUPER_ADMIN_NAME', 'FITWISE Admin'),
+        'name' => env('SUPER_ADMIN_NAME', 'FITWIZZ Admin'),
         'email' => env('SUPER_ADMIN_EMAIL'),
         'phone' => env('SUPER_ADMIN_PHONE'),
         'password' => env('SUPER_ADMIN_PASSWORD'),
@@ -42,14 +42,14 @@ return [
 
     // Demo accounts created by DemoSeeder (local / staging only).
     'demo' => [
-        'enabled' => (bool) env('FITWISE_DEMO', env('APP_ENV') !== 'production'),
-        'email' => env('FITWISE_DEMO_EMAIL', 'demo@fitwise.test'),
-        'phone' => env('FITWISE_DEMO_PHONE', '0550000001'),
-        'coach_email' => env('FITWISE_DEMO_COACH_EMAIL', 'coach@fitwise.test'),
-        'coach_phone' => env('FITWISE_DEMO_COACH_PHONE', '0550000002'),
-        'password' => env('FITWISE_DEMO_PASSWORD', 'password123'),
+        'enabled' => (bool) env('FITWIZZ_DEMO', env('APP_ENV') !== 'production'),
+        'email' => env('FITWIZZ_DEMO_EMAIL', 'demo@fitwizz.test'),
+        'phone' => env('FITWIZZ_DEMO_PHONE', '0550000001'),
+        'coach_email' => env('FITWIZZ_DEMO_COACH_EMAIL', 'coach@fitwizz.test'),
+        'coach_phone' => env('FITWIZZ_DEMO_COACH_PHONE', '0550000002'),
+        'password' => env('FITWIZZ_DEMO_PASSWORD', 'password123'),
     ],
 
     // Extra (non-admin) staff allowed to record clinician clearance, comma-separated emails.
-    'clinical_staff' => array_values(array_filter(array_map('trim', explode(',', (string) env('FITWISE_CLINICAL_STAFF', ''))))),
+    'clinical_staff' => array_values(array_filter(array_map('trim', explode(',', (string) env('FITWIZZ_CLINICAL_STAFF', ''))))),
 ];

@@ -10,10 +10,10 @@ use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Console\Command;
 
-/** Staff tool until the clinician dashboard ships: php artisan fitwise:clear-screening 12 --staff=dr@x.com */
+/** Staff tool until the clinician dashboard ships: php artisan fitwizz:clear-screening 12 --staff=dr@x.com */
 final class ClearScreening extends Command
 {
-    protected $signature = 'fitwise:clear-screening {screening : Screening ID} {--staff= : Email listed in FITWISE_CLINICAL_STAFF}';
+    protected $signature = 'fitwizz:clear-screening {screening : Screening ID} {--staff= : Email listed in FITWIZZ_CLINICAL_STAFF}';
 
     protected $description = 'Record clinician clearance for a referral screening';
 
@@ -31,7 +31,7 @@ final class ClearScreening extends Command
         try {
             $action->execute($staff, $screening);
         } catch (AuthorizationException) {
-            $this->error('Not allowed: staff must be in FITWISE_CLINICAL_STAFF, not the screened user, and the screening must be an uncleared referral.');
+            $this->error('Not allowed: staff must be in FITWIZZ_CLINICAL_STAFF, not the screened user, and the screening must be an uncleared referral.');
 
             return self::FAILURE;
         }

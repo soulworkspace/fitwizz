@@ -8,7 +8,7 @@ use App\Filament\Resources\ExerciseResource;
 use App\Filament\Resources\SafetyScreeningResource;
 use App\Filament\Resources\SettingResource;
 use App\Filament\Resources\UserResource;
-use App\Filament\Widgets\FitwiseStats;
+use App\Filament\Widgets\FitwizzStats;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -35,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->authGuard('web')
             ->login()
-            ->brandName('FITWISE Admin')
+            ->brandName('FITWIZZ Admin')
             ->favicon(asset('favicon.ico'))
             ->colors(['primary' => Color::Emerald])
             // Explicit list: legacy marketplace resources (if still on disk) are never registered.
@@ -48,7 +48,7 @@ class AdminPanelProvider extends PanelProvider
             ->pages([Pages\Dashboard::class])
             ->widgets([
                 Widgets\AccountWidget::class,
-                FitwiseStats::class,
+                FitwizzStats::class,
             ])
             ->middleware([
                 EncryptCookies::class,

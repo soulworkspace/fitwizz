@@ -13,7 +13,7 @@
             :class="scrolled ? 'border-white/10 bg-ink-950/90 backdrop-blur-xl' : 'border-transparent bg-ink-950'">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" wire:navigate class="flex items-center gap-2.5 font-display text-2xl font-extrabold tracking-tight text-white">
-                <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl ring-1 ring-white/10"> FITWISE
+                <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl ring-1 ring-white/10"> FITWIZZ
             </a>
 
             <nav class="hidden items-center gap-1 text-sm font-semibold text-ink-300 md:flex">
@@ -49,7 +49,7 @@
         <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 text-sm sm:grid-cols-2 sm:px-6 lg:grid-cols-[2fr_1fr_1fr] lg:px-8">
             <div class="max-w-sm">
                 <div class="flex items-center gap-2.5 font-display text-2xl font-extrabold text-white">
-                    <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl"> FITWISE
+                    <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl"> FITWIZZ
                 </div>
                 <p class="mt-4 leading-relaxed">{{ __('app.home.footer_tagline') }}</p>
             </div>
@@ -66,7 +66,7 @@
         </div>
         <div class="border-t border-white/10">
             <p class="mx-auto max-w-7xl px-4 py-5 text-xs leading-relaxed text-ink-400 sm:px-6 lg:px-8">
-                © <span class="num">{{ date('Y') }}</span> FITWISE · {{ __('app.disclaimer') }}
+                © <span class="num">{{ date('Y') }}</span> FITWIZZ · {{ __('app.disclaimer') }}
             </p>
         </div>
     </footer>

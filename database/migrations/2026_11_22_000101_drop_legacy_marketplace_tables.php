@@ -6,7 +6,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Removes the marketplace domain (ads / stores / cart / orders) replaced by FITWISE.
+ * Removes the marketplace domain (ads / stores / cart / orders) replaced by FITWIZZ.
  * Safe whether or not the legacy migrations ran (dropIfExists, children first).
  * Irreversible by design: the marketplace code is no longer part of the app.
  */

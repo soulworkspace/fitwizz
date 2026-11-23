@@ -53,7 +53,7 @@
             <div class="relative mx-auto w-full max-w-md lg:max-w-none">
                 <x-fit.visual name="hero" aspect="aspect-[4/5]" eager class="rounded-[2rem] ring-1 ring-white/10 shadow-2xl">
                     <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
-                        <span class="rounded-full bg-ink-950/70 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-brand-300 ring-1 ring-white/10 backdrop-blur">FITWISE</span>
+                        <span class="rounded-full bg-ink-950/70 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-brand-300 ring-1 ring-white/10 backdrop-blur">FITWIZZ</span>
                         <x-ui.badge color="brand">{{ __('enums.risk_level.clear') }}</x-ui.badge>
                     </div>
                 </x-fit.visual>

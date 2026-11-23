@@ -7,7 +7,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<title>{{ isset($title) ? $title . ' · ' : '' }}FITWISE</title>
+<title>{{ isset($title) ? $title . ' · ' : '' }}FITWIZZ</title>
 
 @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -27,13 +27,13 @@
 @include('partials.typography')
 
 <script data-navigate-once>
-    window.FitWise = {
+    window.FitWizz = {
         // Re-run after every wire:navigate swap (and on first load).
         init() {
             document.querySelector('[data-autofocus]')?.focus();
         },
     };
-    document.addEventListener('livewire:navigated', () => window.FitWise.init());
+    document.addEventListener('livewire:navigated', () => window.FitWizz.init());
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
     }

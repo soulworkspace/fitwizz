@@ -1,5 +1,5 @@
 @echo off
-REM FITWISE setup (Windows). Requires PHP 8.2+ and Composer; Node.js is optional.
+REM FITWIZZ setup (Windows). Requires PHP 8.2+ and Composer; Node.js is optional.
 cd /d "%~dp0"
 
 echo [1/6] Installing the PDF engine (spatie/browsershot + puppeteer) - needs internet once...
@@ -12,9 +12,9 @@ if not exist .env copy .env.example .env >nul
 if not exist database\database.sqlite type nul > database\database.sqlite
 
 echo [2/6] Optional: remove legacy marketplace code
-choice /C YN /M "Run fitwise-cleanup-legacy.bat now"
+choice /C YN /M "Run fitwizz-cleanup-legacy.bat now"
 if errorlevel 2 goto migrate
-call fitwise-cleanup-legacy.bat
+call fitwizz-cleanup-legacy.bat
 
 :migrate
 echo [3/6] Migrating + seeding (non-destructive, idempotent)...
@@ -33,8 +33,8 @@ if %errorlevel%==0 (
 )
 
 echo [6/6] Starting http://localhost:8000
-echo   Member : demo@fitwise.test  / password123
-echo   Coach  : coach@fitwise.test / password123   (/coach/login)
+echo   Member : demo@fitwizz.test  / password123
+echo   Coach  : coach@fitwizz.test / password123   (/coach/login)
 echo   Admin  : SUPER_ADMIN_EMAIL from .env         (/admin)
 php artisan serve
 goto :eof

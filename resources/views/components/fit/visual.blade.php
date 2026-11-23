@@ -1,11 +1,11 @@
 {{--
-    Photo slot with art fallback. Drop a photo at public/images/fitwise/{name}.(webp|jpg|png)
+    Photo slot with art fallback. Drop a photo at public/images/fitwizz/{name}.(webp|jpg|png)
     and it replaces the vector art automatically (darkened for text contrast).
 --}}
 @props(['name' => 'hero', 'aspect' => 'aspect-[4/5]', 'eager' => false, 'alt' => ''])
 @php
     $photo = collect(['webp', 'jpg', 'jpeg', 'png'])
-        ->map(fn ($ext) => "images/fitwise/{$name}.{$ext}")
+        ->map(fn ($ext) => "images/fitwizz/{$name}.{$ext}")
         ->first(fn ($path) => is_file(public_path($path)));
 @endphp
 <div {{ $attributes->class("relative isolate overflow-hidden bg-ink-900 {$aspect}") }}>

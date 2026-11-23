@@ -9,7 +9,7 @@ use App\Enums\PlanStatus;
 use App\Exceptions\EntitlementException;
 use App\Models\User;
 
-/** Freemium / Premium / Coach gates, driven by config/fitwise.php. */
+/** Freemium / Premium / Coach gates, driven by config/fitwizz.php. */
 final class Entitlements
 {
     public function allows(User $user, Feature $feature): bool
@@ -53,6 +53,6 @@ final class Entitlements
     /** @return array{features?: list<string>, plan_generations_per_week?: int|null} */
     private function tierConfig(User $user): array
     {
-        return (array) config('fitwise.tiers.' . $user->effectiveTier()->value, []);
+        return (array) config('fitwizz.tiers.' . $user->effectiveTier()->value, []);
     }
 }

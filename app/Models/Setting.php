@@ -47,7 +47,7 @@ class Setting extends Model
     public static function getUiSettings(): array
     {
         return [
-            'site_name' => self::get('site_name', 'FITWISE'),
+            'site_name' => self::get('site_name', 'FITWIZZ'),
             'site_logo' => self::get('site_logo'),
             'primary_color' => self::get('primary_color', '#059669'),
             'hero_title' => self::get('hero_title'),

@@ -1,6 +1,6 @@
-// FITWISE service worker: cache-first for static assets, network-only for pages
+// FITWIZZ service worker: cache-first for static assets, network-only for pages
 // (authenticated HTML is never cached), offline fallback for navigations.
-const VERSION = 'fitwise-v1';
+const VERSION = 'fitwizz-v1';
 const STATIC = ['/offline.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

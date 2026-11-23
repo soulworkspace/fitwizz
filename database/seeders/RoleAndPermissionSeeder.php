@@ -42,7 +42,7 @@ class RoleAndPermissionSeeder extends Seeder
 
     private function provisionSuperAdmin(Role $adminRole): void
     {
-        ['name' => $name, 'email' => $email, 'phone' => $phone, 'password' => $password] = config('fitwise.super_admin');
+        ['name' => $name, 'email' => $email, 'phone' => $phone, 'password' => $password] = config('fitwizz.super_admin');
 
         if (! $email || ! $phone || ! $password) {
             if (app()->isProduction()) {

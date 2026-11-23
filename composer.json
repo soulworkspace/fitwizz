@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "fitwise/fitwise",
+    "name": "fitwizz/fitwizz",
     "type": "project",
-    "description": "FITWISE - bilingual (AR/EN) sport & wellness platform",
+    "description": "FITWIZZ - bilingual (AR/EN) sport & wellness platform",
     "keywords": [
         "fitness",
         "wellness",
@@ -63,7 +63,7 @@
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
         ],
-        "fitwise-setup": [
+        "fitwizz-setup": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate:fresh --seed --force",

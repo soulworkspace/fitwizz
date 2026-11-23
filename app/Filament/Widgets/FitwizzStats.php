@@ -12,7 +12,7 @@ use App\Models\WorkoutPlan;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
-class FitwiseStats extends StatsOverviewWidget
+class FitwizzStats extends StatsOverviewWidget
 {
     protected function getStats(): array
     {

@@ -27,6 +27,6 @@
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
-        <env name="FITWISE_DEMO" value="false"/>
+        <env name="FITWIZZ_DEMO" value="false"/>
     </php>
 </phpunit>

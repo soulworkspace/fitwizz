@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'disclaimer' => 'Education only. FITWISE never recommends or doses supplements. Food first: most goals are reachable without any supplement.',
+    'disclaimer' => 'Education only. FITWIZZ never recommends or doses supplements. Food first: most goals are reachable without any supplement.',
     'clinician_warning' => 'Talk to a doctor or pharmacist before using any supplement.',
     'labels' => ['evidence' => 'What research says', 'cautions' => 'Cautions'],
     'reasons' => [

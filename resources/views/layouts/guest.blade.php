@@ -15,7 +15,7 @@
             <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/40 to-ink-950/10"></div>
             <div class="flex h-full flex-col justify-between p-10 xl:p-14">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-display text-2xl font-extrabold">
-                    <img src="/icons/icon-192.png" alt="" class="h-10 w-10 rounded-xl ring-1 ring-white/10"> FITWISE
+                    <img src="/icons/icon-192.png" alt="" class="h-10 w-10 rounded-xl ring-1 ring-white/10"> FITWIZZ
                 </a>
                 <div>
                     @php [$l1, $l2, $l3] = __('app.home.hero_display'); @endphp
@@ -29,7 +29,7 @@
         <div class="flex min-h-full flex-col px-4 py-6 sm:px-8">
             <div class="mx-auto flex w-full max-w-md items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 font-display text-2xl font-extrabold text-ink-950 lg:invisible">
-                    <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl"> FITWISE
+                    <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl"> FITWIZZ
                 </a>
                 <a href="{{ route('locale', app()->getLocale() === 'ar' ? 'en' : 'ar') }}"
                    class="rounded-xl px-3 py-2 text-sm font-bold text-ink-600 ring-1 ring-ink-100 transition hover:bg-white">

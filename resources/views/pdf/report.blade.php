@@ -6,7 +6,7 @@
     <style>
         @page { size: A4; }
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        body { font-family: {!! config('fitwise.pdf.font_stack') !!}; font-size: 9.5pt; margin: 0; color: #1e293b; line-height: 1.5; }
+        body { font-family: {!! config('fitwizz.pdf.font_stack') !!}; font-size: 9.5pt; margin: 0; color: #1e293b; line-height: 1.5; }
         h1 { font-size: 18pt; color: #047857; margin: 0 0 2mm; }
         h2 { font-size: 12pt; color: #065f46; border-bottom: 0.4mm solid #a7f3d0; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
         h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm; color: #0f172a; }
@@ -31,7 +31,7 @@
     <table style="border: none; margin-bottom: 4mm;">
         <tr>
             <td style="border: none; padding: 0;">
-                <h1>FITWISE</h1>
+                <h1>FITWIZZ</h1>
                 <div style="font-size: 12pt; font-weight: bold;">{{ $s['title'] }}</div>
                 <div class="muted">{{ $s['name'] }} · {{ __('app.report.generated_at') }}: <span class="ltr">{{ $s['generated_at'] }}</span></div>
             </td>

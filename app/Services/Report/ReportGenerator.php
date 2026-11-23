@@ -56,7 +56,7 @@ final class ReportGenerator
             app()->setLocale($previous);
         }
 
-        $path = sprintf('reports/%d/fitwise-%s-%s.pdf', $user->id, $locale, now()->format('Ymd-His'));
+        $path = sprintf('reports/%d/fitwizz-%s-%s.pdf', $user->id, $locale, now()->format('Ymd-His'));
         Storage::disk('local')->put($path, $pdf);
 
         return $user->reports()->create([
@@ -171,11 +171,11 @@ final class ReportGenerator
      */
     private function render(string $html, string $locale, string $title): string
     {
-        $cfg = config('fitwise.pdf');
+        $cfg = config('fitwizz.pdf');
         $dir = $locale === 'ar' ? 'rtl' : 'ltr';
         $footer = sprintf(
             '<div dir="%s" style="width:100%%;font-size:8px;color:#64748b;text-align:center;font-family:%s;">'
-            . 'FITWISE | <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+            . 'FITWIZZ | <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
             $dir,
             e($cfg['font_stack']),
         );

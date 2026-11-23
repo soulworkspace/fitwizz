@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'disclaimer' => 'FITWISE provides general fitness education, not medical advice. Stop exercising and seek medical help if you feel chest pain, faintness or unusual shortness of breath.',
+    'disclaimer' => 'FITWIZZ provides general fitness education, not medical advice. Stop exercising and seek medical help if you feel chest pain, faintness or unusual shortness of breath.',
 
     'nav' => [
         'dashboard' => 'Home', 'plan' => 'My plan', 'progress' => 'Progress', 'exercises' => 'Exercises',
@@ -25,7 +25,7 @@ return [
         'create_account' => 'Create your account', 'register_subtitle' => 'Free starter plan in under 3 minutes.',
         'name' => 'Name', 'password_hint' => 'At least 8 characters with letters and numbers.',
         'password_confirm' => 'Confirm password',
-        'accept_terms' => 'I understand FITWISE is educational and not a substitute for medical advice.',
+        'accept_terms' => 'I understand FITWIZZ is educational and not a substitute for medical advice.',
     ],
 
     'actions' => [
@@ -233,7 +233,7 @@ return [
     ],
     'coach' => [
         'portal' => 'Coach / gym portal', 'login' => 'Coach login', 'login_subtitle' => 'See the progress of members who shared it with you.',
-        'register' => 'Become a FITWISE coach', 'register_subtitle' => 'Coach and gym accounts are reviewed before activation.',
+        'register' => 'Become a FITWIZZ coach', 'register_subtitle' => 'Coach and gym accounts are reviewed before activation.',
         'no_account' => 'No coach account yet?', 'member_login' => 'Member login', 'are_you_coach' => 'Are you a coach or gym? Coach portal',
         'submit_request' => 'Submit request', 'pending_review' => 'Request received. You can log in once an administrator activates your account.',
         'dashboard' => 'My clients', 'dashboard_subtitle' => 'Members who granted you access.', 'clients' => 'Clients',
@@ -253,8 +253,8 @@ return [
         'empty_title' => 'No coach linked yet',
         'empty_body' => 'Enter your coach\'s email or coach code below. You choose what they can see and can unlink at any time.',
         'link_title' => 'Link a coach', 'change_title' => 'Change or add a coach',
-        'link_subtitle' => 'Only approved FITWISE coaches can be linked. Linking gives your consent to share the selected data.',
-        'identifier' => 'Coach email or code', 'identifier_hint' => 'Ask your coach for their email or 8-character FITWISE code.',
+        'link_subtitle' => 'Only approved FITWIZZ coaches can be linked. Linking gives your consent to share the selected data.',
+        'identifier' => 'Coach email or code', 'identifier_hint' => 'Ask your coach for their email or 8-character FITWIZZ code.',
         'replace' => 'Replace my current coach (they lose access immediately)', 'submit' => 'Link coach',
         'linked' => ':name is now linked as your coach.', 'unlinked' => 'Coach unlinked.',
         'change' => 'Change', 'unlink' => 'Unlink', 'unlink_confirm' => 'Unlink this coach? They will immediately lose access to your data.',
@@ -292,7 +292,7 @@ return [
         'footer_tagline' => 'Bilingual sport & wellness platform: balanced plans, safety first, realistic progress.',
         'badge' => 'Arabic · English · Mobile-first',
         'hero_title' => 'Your balanced training plan, built safely in 3 minutes',
-        'hero_subtitle' => 'FITWISE screens your health first, then builds a weekly plan that fits your goal, level, equipment and schedule — with cardio, recovery, nutrition guidance and a PDF report.',
+        'hero_subtitle' => 'FITWIZZ screens your health first, then builds a weekly plan that fits your goal, level, equipment and schedule — with cardio, recovery, nutrition guidance and a PDF report.',
         'hero_note' => 'Educational guidance, not medical advice. Free starter plan.',
         'preview_title' => 'Your week',
         'features_title' => 'Everything a sensible plan needs',
@@ -329,7 +329,7 @@ return [
             'mobility' => ['title' => 'Move better', 'body' => 'Mobility and core work that keeps joints happy and lifts clean.'],
             'recovery' => ['title' => 'Recover harder', 'body' => 'Sleep, hydration, deloads and rest days built into the plan, not bolted on.'],
         ],
-        'features_eyebrow' => 'Inside FITWISE',
+        'features_eyebrow' => 'Inside FITWIZZ',
         'steps_eyebrow' => 'How it works',
         'coach_eyebrow' => 'For coaches & gyms',
         'final_title' => 'Your first plan is three minutes away.',

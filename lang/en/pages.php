@@ -17,7 +17,7 @@ return [
 
     'safety' => [
         'title' => 'Exercise safety',
-        'intro' => 'FITWISE provides general fitness education. It does not diagnose, treat or replace a health professional.',
+        'intro' => 'FITWIZZ provides general fitness education. It does not diagnose, treat or replace a health professional.',
         'sections' => [
             ['title' => 'Stop and seek medical help if you feel', 'body' => [], 'list' => [
                 'Chest pain, pressure or tightness', 'Fainting, severe dizziness or confusion',
@@ -33,14 +33,14 @@ return [
                 'Warm up every session, progress gradually, leave reps in reserve and keep at least one full rest day per week. Mild muscle soreness is normal; joint pain is not.',
             ]],
             ['title' => 'Supplements', 'body' => [
-                'FITWISE never recommends or doses supplements. Information about creatine, whey and pre-workout is educational only. Talk to a doctor or pharmacist first — especially if you are under 18, pregnant, have a medical condition or take medication.',
+                'FITWIZZ never recommends or doses supplements. Information about creatine, whey and pre-workout is educational only. Talk to a doctor or pharmacist first — especially if you are under 18, pregnant, have a medical condition or take medication.',
             ]],
         ],
     ],
 
     'terms' => [
         'title' => 'Terms of use',
-        'intro' => 'By using FITWISE you agree to these terms.',
+        'intro' => 'By using FITWIZZ you agree to these terms.',
         'sections' => [
             ['title' => 'Educational service', 'body' => 'Plans, timelines and nutrition ranges are general guidance, not medical advice or guaranteed results. You are responsible for training within your limits.'],
             ['title' => 'Accurate information', 'body' => 'Answer the safety check honestly and update it when your health changes. Plans depend on it.'],
@@ -52,7 +52,7 @@ return [
 
     'privacy' => [
         'title' => 'Privacy',
-        'intro' => 'Your health data is sensitive. Here is how FITWISE treats it.',
+        'intro' => 'Your health data is sensitive. Here is how FITWIZZ treats it.',
         'sections' => [
             ['title' => 'What we store', 'body' => 'Account details, profile (age, height, weight, experience, equipment), goals, safety answers, preferences, plans, workout logs, optional measurements, reminders and generated reports.'],
             ['title' => 'Why', 'body' => 'Only to build safe plans, show your progress and produce your reports. We do not sell your data.'],

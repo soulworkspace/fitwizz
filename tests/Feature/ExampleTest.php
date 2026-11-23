@@ -13,6 +13,6 @@ class ExampleTest extends TestCase
 
     public function test_the_landing_page_returns_a_successful_response(): void
     {
-        $this->get('/')->assertOk()->assertSee('FITWISE');
+        $this->get('/')->assertOk()->assertSee('FITWIZZ');
     }
 }

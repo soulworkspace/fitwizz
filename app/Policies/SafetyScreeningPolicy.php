@@ -41,7 +41,7 @@ final class SafetyScreeningPolicy
     /** Admins or listed clinical staff; never on their own screening; only open referrals. */
     public function clear(User $user, SafetyScreening $screening): bool
     {
-        $allowed = $user->isAdmin() || in_array($user->email, config('fitwise.clinical_staff', []), true);
+        $allowed = $user->isAdmin() || in_array($user->email, config('fitwizz.clinical_staff', []), true);
 
         return $allowed
             && $user->is_active

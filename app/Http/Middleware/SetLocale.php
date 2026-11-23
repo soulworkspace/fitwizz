@@ -16,7 +16,7 @@ final class SetLocale
     {
         $locale = $request->session()->get('locale')
             ?? $request->user()?->locale
-            ?? config('fitwise.default_locale', 'ar');
+            ?? config('fitwizz.default_locale', 'ar');
 
         app()->setLocale(in_array($locale, self::SUPPORTED, true) ? $locale : 'ar');
 

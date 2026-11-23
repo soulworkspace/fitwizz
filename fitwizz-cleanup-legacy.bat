@@ -1,5 +1,5 @@
 @echo off
-REM FITWISE: removes the legacy marketplace code (ads / stores / cart / orders).
+REM FITWIZZ: removes the legacy marketplace code (ads / stores / cart / orders).
 REM The app already runs without this step; it only removes dead code. Review the list before running.
 cd /d "%~dp0"
 echo This will delete 102 legacy files and 23 folders listed in this script.

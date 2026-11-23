@@ -53,7 +53,7 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /* ---------------------------------------------------------------
-     | FITWISE relations
+     | FITWIZZ relations
      |--------------------------------------------------------------- */
 
     public function profile(): HasOne
@@ -227,7 +227,7 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /* ---------------------------------------------------------------
-     | FITWISE helpers
+     | FITWIZZ helpers
      |--------------------------------------------------------------- */
 
     public function effectiveTier(): PlanTier

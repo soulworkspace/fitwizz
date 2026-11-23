@@ -30,7 +30,7 @@
     {{-- Desktop sidebar --}}
     <aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-ink-950 text-white md:flex">
         <a href="{{ $home }}" wire:navigate class="flex items-center gap-2.5 px-5 py-6 font-display text-2xl font-extrabold tracking-tight text-white">
-            <img src="/icons/icon-192.png" alt="" class="h-8 w-8 rounded-lg"> FITWISE
+            <img src="/icons/icon-192.png" alt="" class="h-8 w-8 rounded-lg"> FITWIZZ
         </a>
         <nav class="flex-1 space-y-1 overflow-y-auto px-3">
             @foreach (array_merge($main, $more) as $item)

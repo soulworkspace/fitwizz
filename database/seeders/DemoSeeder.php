@@ -17,7 +17,7 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
-        $cfg = config('fitwise.demo');
+        $cfg = config('fitwizz.demo');
 
         $member = User::query()->updateOrCreate(
             ['email' => $cfg['email']],

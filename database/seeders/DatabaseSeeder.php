@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             ExerciseSeeder::class,
         ]);
 
-        if (config('fitwise.demo.enabled')) {
+        if (config('fitwizz.demo.enabled')) {
             $this->call(DemoSeeder::class);
         }
     }

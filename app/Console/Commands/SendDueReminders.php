@@ -15,7 +15,7 @@ use Throwable;
 /** Runs every minute (routes/console.php). One query per distinct user timezone. */
 final class SendDueReminders extends Command
 {
-    protected $signature = 'fitwise:send-reminders';
+    protected $signature = 'fitwizz:send-reminders';
 
     protected $description = 'Send in-app reminders that are due in each user\'s local time';
 
