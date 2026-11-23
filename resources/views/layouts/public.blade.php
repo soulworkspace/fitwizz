@@ -1,65 +1,74 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="h-full scroll-smooth bg-white">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="h-full scroll-smooth bg-ink-950">
 <head>
     @include('partials.head')
 </head>
-<body class="flex min-h-full flex-col font-sans text-slate-800 antialiased">
+<body class="flex min-h-full flex-col bg-ink-50 font-sans text-ink-800 antialiased">
     @persist('toasts')
         @include('partials.toasts')
     @endpersist
 
-    <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <a href="{{ route('home') }}" wire:navigate class="flex items-center gap-2 text-xl font-extrabold tracking-tight text-brand-700">
-                <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl"> FITWISE
+    <header x-data="{ open: false, scrolled: false }" x-on:scroll.window="scrolled = window.scrollY > 8"
+            class="sticky top-0 z-40 border-b transition-colors duration-300"
+            :class="scrolled ? 'border-white/10 bg-ink-950/90 backdrop-blur-xl' : 'border-transparent bg-ink-950'">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+            <a href="{{ route('home') }}" wire:navigate class="flex items-center gap-2.5 font-display text-2xl font-extrabold tracking-tight text-white">
+                <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl ring-1 ring-white/10"> FITWISE
             </a>
 
-            <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-                <a href="{{ route('home') }}#features" class="hover:text-brand-700">{{ __('app.home.nav_features') }}</a>
-                <a href="{{ route('safety') }}" wire:navigate.hover class="hover:text-brand-700">{{ __('app.pages.safety') }}</a>
-                <a href="{{ route('help') }}" wire:navigate.hover class="hover:text-brand-700">{{ __('app.pages.help') }}</a>
+            <nav class="hidden items-center gap-1 text-sm font-semibold text-ink-300 md:flex">
+                <a href="{{ route('home') }}#features" class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">{{ __('app.home.nav_features') }}</a>
+                <a href="{{ route('safety') }}" wire:navigate.hover class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">{{ __('app.pages.safety') }}</a>
+                <a href="{{ route('help') }}" wire:navigate.hover class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">{{ __('app.pages.help') }}</a>
+                <a href="{{ route('coach.login') }}" wire:navigate.hover class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">{{ __('app.coach.portal') }}</a>
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="{{ route('locale', app()->getLocale() === 'ar' ? 'en' : 'ar') }}" class="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50">
+                <a href="{{ route('locale', app()->getLocale() === 'ar' ? 'en' : 'ar') }}"
+                   class="grid h-10 min-w-10 place-items-center rounded-xl px-2.5 text-sm font-bold text-ink-300 ring-1 ring-white/10 transition hover:bg-white/5 hover:text-white">
                     {{ app()->getLocale() === 'ar' ? 'EN' : 'ع' }}
                 </a>
                 @auth
-                    <x-ui.button :href="route('dashboard')" :navigate="false" class="!py-2">{{ __('app.home.open_app') }}</x-ui.button>
+                    <x-ui.button :href="route('dashboard')" :navigate="false" class="!py-2.5">{{ __('app.home.open_app') }}</x-ui.button>
                 @else
-                    <a href="{{ route('login') }}" wire:navigate class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:inline-block">{{ __('app.auth.login') }}</a>
-                    <x-ui.button :href="route('register')" class="!py-2">{{ __('app.home.cta_start') }}</x-ui.button>
+                    <a href="{{ route('login') }}" wire:navigate class="hidden rounded-xl px-3 py-2.5 text-sm font-bold text-white transition hover:bg-white/5 sm:inline-block">{{ __('app.auth.login') }}</a>
+                    <x-ui.button :href="route('register')" class="!py-2.5">{{ __('app.home.cta_start') }}</x-ui.button>
                 @endauth
             </div>
         </div>
     </header>
 
     <main class="flex-1">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">@include('partials.flash')</div>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">@include('partials.flash')</div>
         {{ $slot ?? '' }}
         @yield('content')
     </main>
 
-    <footer class="border-t border-slate-100 bg-slate-50">
-        <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm text-slate-600 sm:grid-cols-3 sm:px-6">
-            <div>
-                <div class="text-lg font-extrabold text-brand-700">FITWISE</div>
-                <p class="mt-1 text-xs leading-relaxed">{{ __('app.home.footer_tagline') }}</p>
+    <footer class="relative isolate overflow-hidden bg-ink-950 text-ink-300">
+        <div class="bg-grid absolute inset-0 -z-10 opacity-50"></div>
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 text-sm sm:grid-cols-2 sm:px-6 lg:grid-cols-[2fr_1fr_1fr] lg:px-8">
+            <div class="max-w-sm">
+                <div class="flex items-center gap-2.5 font-display text-2xl font-extrabold text-white">
+                    <img src="/icons/icon-192.png" alt="" class="h-9 w-9 rounded-xl"> FITWISE
+                </div>
+                <p class="mt-4 leading-relaxed">{{ __('app.home.footer_tagline') }}</p>
             </div>
-            <nav class="flex flex-col gap-1.5">
-                <a href="{{ route('help') }}" wire:navigate class="hover:text-brand-700">{{ __('app.pages.help') }}</a>
-                <a href="{{ route('safety') }}" wire:navigate class="hover:text-brand-700">{{ __('app.pages.safety') }}</a>
-                <a href="{{ route('terms') }}" wire:navigate class="hover:text-brand-700">{{ __('app.pages.terms') }}</a>
-                <a href="{{ route('privacy') }}" wire:navigate class="hover:text-brand-700">{{ __('app.pages.privacy') }}</a>
+            <nav class="flex flex-col gap-2.5">
+                <a href="{{ route('help') }}" wire:navigate class="transition hover:text-brand-300">{{ __('app.pages.help') }}</a>
+                <a href="{{ route('safety') }}" wire:navigate class="transition hover:text-brand-300">{{ __('app.pages.safety') }}</a>
+                <a href="{{ route('terms') }}" wire:navigate class="transition hover:text-brand-300">{{ __('app.pages.terms') }}</a>
+                <a href="{{ route('privacy') }}" wire:navigate class="transition hover:text-brand-300">{{ __('app.pages.privacy') }}</a>
             </nav>
-            <div class="flex flex-col gap-1.5">
-                <a href="{{ route('coach.login') }}" wire:navigate class="hover:text-brand-700">{{ __('app.coach.portal') }}</a>
-                <a href="{{ url('/admin') }}" class="hover:text-brand-700">{{ __('app.home.admin') }}</a>
+            <div class="flex flex-col gap-2.5">
+                <a href="{{ route('coach.login') }}" wire:navigate class="transition hover:text-brand-300">{{ __('app.coach.portal') }}</a>
+                <a href="{{ url('/admin') }}" class="transition hover:text-brand-300">{{ __('app.home.admin') }}</a>
             </div>
         </div>
-        <p class="border-t border-slate-200 px-4 py-4 text-center text-xs leading-relaxed text-slate-500">
-            © {{ date('Y') }} FITWISE · {{ __('app.disclaimer') }}
-        </p>
+        <div class="border-t border-white/10">
+            <p class="mx-auto max-w-7xl px-4 py-5 text-xs leading-relaxed text-ink-400 sm:px-6 lg:px-8">
+                © <span class="num">{{ date('Y') }}</span> FITWISE · {{ __('app.disclaimer') }}
+            </p>
+        </div>
     </footer>
 </body>
 </html>

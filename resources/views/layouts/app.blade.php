@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="h-full bg-slate-50">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="h-full bg-ink-50">
 <head>
     @include('partials.head')
 </head>
-<body class="h-full font-sans text-slate-800 antialiased">
+<body class="h-full font-sans text-ink-800 antialiased">
     @persist('toasts')
         @include('partials.toasts')
     @endpersist
@@ -16,7 +16,7 @@
         @endauth
 
         <main class="flex-1 pb-24 md:pb-8">
-            <div class="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 lg:px-8">
+            <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
                 @include('partials.flash')
                 {{ $slot }}
             </div>

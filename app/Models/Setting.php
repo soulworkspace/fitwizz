@@ -52,6 +52,7 @@ class Setting extends Model
             'primary_color' => self::get('primary_color', '#059669'),
             'hero_title' => self::get('hero_title'),
             'hero_subtitle' => self::get('hero_subtitle'),
+            'hero_image' => self::get('hero_image'), // optional path on the public disk
             'contact_email' => self::get('contact_email'),
             'contact_phone' => self::get('contact_phone'),
             'social_instagram' => self::get('social_instagram'),

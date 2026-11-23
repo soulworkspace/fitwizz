@@ -1,14 +1,22 @@
-@props(['variant' => 'primary', 'type' => 'button', 'loading' => null, 'href' => null, 'navigate' => true])
+@props(['variant' => 'primary', 'type' => 'button', 'loading' => null, 'href' => null, 'navigate' => true, 'size' => 'md'])
 @php
     $variants = [
-        'primary' => 'bg-brand-600 text-white hover:bg-brand-700 shadow-sm',
-        'secondary' => 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50',
+        'primary' => 'bg-brand-500 text-ink-950 shadow-glow hover:bg-brand-400',
+        'secondary' => 'bg-white text-ink-800 ring-1 ring-ink-100 hover:bg-ink-50 hover:ring-ink-300',
         'danger' => 'bg-red-600 text-white hover:bg-red-700',
-        'ghost' => 'text-slate-600 hover:bg-slate-100',
+        'ghost' => 'text-ink-600 hover:bg-ink-100',
+        'dark' => 'bg-ink-950 text-white hover:bg-ink-800',
+        'light' => 'bg-white text-ink-950 hover:bg-brand-50',
+        'outline-light' => 'text-white ring-1 ring-white/25 hover:bg-white/10 hover:ring-white/40',
     ];
-    $classes = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition '
-        . 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 '
-        . 'disabled:cursor-not-allowed disabled:opacity-60 ' . ($variants[$variant] ?? $variants['primary']);
+    $sizes = [
+        'md' => 'px-4 py-2.5 text-sm',
+        'lg' => 'px-7 py-3.5 text-base',
+    ];
+    $classes = 'inline-flex items-center justify-center gap-2 rounded-xl font-bold transition duration-200 active:scale-[.98] '
+        . 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 '
+        . 'disabled:cursor-not-allowed disabled:opacity-60 '
+        . ($sizes[$size] ?? $sizes['md']) . ' ' . ($variants[$variant] ?? $variants['primary']);
 @endphp
 
 @if ($href)

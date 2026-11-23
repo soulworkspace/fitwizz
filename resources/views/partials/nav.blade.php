@@ -28,27 +28,27 @@
      x-on:livewire:navigated.window="path = location.pathname; sheet = false">
 
     {{-- Desktop sidebar --}}
-    <aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-e border-slate-200 bg-white md:flex">
-        <a href="{{ $home }}" wire:navigate class="flex items-center gap-2 px-5 py-5 text-xl font-extrabold tracking-tight text-brand-700">
+    <aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-ink-950 text-white md:flex">
+        <a href="{{ $home }}" wire:navigate class="flex items-center gap-2.5 px-5 py-6 font-display text-2xl font-extrabold tracking-tight text-white">
             <img src="/icons/icon-192.png" alt="" class="h-8 w-8 rounded-lg"> FITWISE
         </a>
         <nav class="flex-1 space-y-1 overflow-y-auto px-3">
             @foreach (array_merge($main, $more) as $item)
                 <a href="{{ route($item['route']) }}" wire:navigate.hover
-                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition"
-                   :class="path === @js($item['path']) ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-100'">
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition"
+                   :class="path === @js($item['path']) ? 'bg-brand-500 text-ink-950 shadow-glow' : 'text-ink-300 hover:bg-white/5 hover:text-white'">
                     <x-ui.icon :name="$item['icon']" class="h-5 w-5" />
                     {{ $item['label'] }}
                 </a>
             @endforeach
         </nav>
-        <div class="space-y-1 border-t border-slate-200 p-3">
-            <a href="{{ route('locale', $otherLocale) }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100">
+        <div class="space-y-1 border-t border-white/10 p-3">
+            <a href="{{ route('locale', $otherLocale) }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-300 hover:bg-white/5 hover:text-white">
                 <x-ui.icon name="globe" class="h-5 w-5" /> {{ $otherLocale === 'en' ? 'English' : 'العربية' }}
             </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-red-700">
+                <button type="submit" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-300 hover:bg-red-500/10 hover:text-red-300">
                     <x-ui.icon name="logout" class="h-5 w-5" /> {{ __('app.auth.logout') }}
                 </button>
             </form>
@@ -56,17 +56,17 @@
     </aside>
 
     {{-- Mobile bottom bar --}}
-    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
         <div class="grid {{ $isCoach ? 'grid-cols-3' : 'grid-cols-5' }}">
             @foreach ($main as $item)
                 <a href="{{ route($item['route']) }}" wire:navigate
                    class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium"
-                   :class="path === @js($item['path']) ? 'text-brand-600' : 'text-slate-500'">
+                   :class="path === @js($item['path']) ? 'text-brand-400' : 'text-ink-400'">
                     <x-ui.icon :name="$item['icon']" class="h-6 w-6" />
                     <span class="truncate">{{ $item['label'] }}</span>
                 </a>
             @endforeach
-            <button type="button" x-on:click="sheet = true" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500">
+            <button type="button" x-on:click="sheet = true" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-ink-400">
                 <x-ui.icon name="menu" class="h-6 w-6" />
                 <span>{{ __('app.nav.more') }}</span>
             </button>
