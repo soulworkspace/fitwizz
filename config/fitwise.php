@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    // Default UI language when neither the session nor the user chose one (independent of APP_LOCALE).
+    'default_locale' => env('FITWISE_LOCALE', 'ar'),
+
+    // Provisioned by RoleAndPermissionSeeder (replaces config/marketplace.php).
+    'super_admin' => [
+        'name' => env('SUPER_ADMIN_NAME', 'FITWISE Admin'),
+        'email' => env('SUPER_ADMIN_EMAIL'),
+        'phone' => env('SUPER_ADMIN_PHONE'),
+        'password' => env('SUPER_ADMIN_PASSWORD'),
+    ],
+
+    // Freemium / Premium / Coach hooks (App\Services\Billing\Entitlements).
+    'tiers' => [
+        'free' => [
+            'features' => ['pdf_export'],
+            'plan_generations_per_week' => 1,
+        ],
+        'premium' => [
+            'features' => ['pdf_export', 'advanced_splits', 'unlimited_regeneration', 'progress_analytics'],
+            'plan_generations_per_week' => null,
+        ],
+        'coach' => [
+            'features' => ['pdf_export', 'advanced_splits', 'unlimited_regeneration', 'progress_analytics', 'coach_dashboard'],
+            'plan_generations_per_week' => null,
+        ],
+    ],
+
+    // Demo accounts created by DemoSeeder (local / staging only).
+    'demo' => [
+        'enabled' => (bool) env('FITWISE_DEMO', env('APP_ENV') !== 'production'),
+        'email' => env('FITWISE_DEMO_EMAIL', 'demo@fitwise.test'),
+        'phone' => env('FITWISE_DEMO_PHONE', '0550000001'),
+        'coach_email' => env('FITWISE_DEMO_COACH_EMAIL', 'coach@fitwise.test'),
+        'coach_phone' => env('FITWISE_DEMO_COACH_PHONE', '0550000002'),
+        'password' => env('FITWISE_DEMO_PASSWORD', 'password123'),
+    ],
+
+    // Extra (non-admin) staff allowed to record clinician clearance, comma-separated emails.
+    'clinical_staff' => array_values(array_filter(array_map('trim', explode(',', (string) env('FITWISE_CLINICAL_STAFF', ''))))),
+];
