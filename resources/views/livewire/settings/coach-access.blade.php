@@ -1,7 +1,7 @@
 <div>
     <x-ui.card :title="__('app.coach_access.title')" :subtitle="__('app.coach_access.subtitle')">
         <form wire:submit="grant" class="space-y-3" novalidate>
-            <x-ui.input :label="__('app.coach_access.coach_email')" model="coach_email" type="email" dir="ltr" />
+            <x-ui.input :label="__('app.my_coach.identifier')" model="identifier" dir="ltr" autocomplete="off" :hint="__('app.my_coach.identifier_hint')" />
             <x-ui.chip-group :label="__('app.coach_access.what_to_share')" model="scopes"
                 :options="collect(\App\Models\CoachClientLink::SCOPES)->mapWithKeys(fn ($s) => [$s => __('app.coach_access.scope.' . $s)])->all()" />
             <x-ui.button type="submit" loading="grant">{{ __('app.coach_access.grant') }}</x-ui.button>

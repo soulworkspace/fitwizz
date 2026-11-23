@@ -1,7 +1,10 @@
 @php
     $isCoach = auth()->user()?->isCoach() ?? false;
     $main = $isCoach
-        ? [['route' => 'coach.dashboard', 'path' => '/coach', 'icon' => 'user', 'label' => __('app.coach.clients')]]
+        ? [
+            ['route' => 'coach.dashboard', 'path' => '/coach', 'icon' => 'user', 'label' => __('app.coach.clients')],
+            ['route' => 'coach.profile', 'path' => '/coach/profile', 'icon' => 'shield', 'label' => __('app.coach_profile.nav')],
+        ]
         : [
             ['route' => 'member.dashboard', 'path' => '/member', 'icon' => 'home', 'label' => __('app.nav.dashboard')],
             ['route' => 'member.plan', 'path' => '/member/plan', 'icon' => 'calendar', 'label' => __('app.nav.plan')],
@@ -9,6 +12,7 @@
             ['route' => 'member.exercises', 'path' => '/member/exercises', 'icon' => 'dumbbell', 'label' => __('app.nav.exercises')],
         ];
     $more = $isCoach ? [] : [
+        ['route' => 'member.coach', 'path' => '/member/coach', 'icon' => 'user', 'label' => __('app.nav.coach')],
         ['route' => 'member.learn', 'path' => '/member/learn', 'icon' => 'book', 'label' => __('app.nav.learn')],
         ['route' => 'member.reminders', 'path' => '/member/reminders', 'icon' => 'bell', 'label' => __('app.nav.reminders')],
         ['route' => 'member.reports', 'path' => '/member/reports', 'icon' => 'file', 'label' => __('app.nav.reports')],
@@ -53,7 +57,7 @@
 
     {{-- Mobile bottom bar --}}
     <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-        <div class="grid {{ $isCoach ? 'grid-cols-2' : 'grid-cols-5' }}">
+        <div class="grid {{ $isCoach ? 'grid-cols-3' : 'grid-cols-5' }}">
             @foreach ($main as $item)
                 <a href="{{ route($item['route']) }}" wire:navigate
                    class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium"

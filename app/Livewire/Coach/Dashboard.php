@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Coach;
 
 use App\Livewire\Concerns\InteractsWithUser;
+use App\Models\CoachProfile;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -26,6 +27,9 @@ final class Dashboard extends Component
             ->latest('consent_granted_at')
             ->get();
 
-        return view('livewire.coach.dashboard', ['links' => $links])->title(__('app.coach.dashboard'));
+        return view('livewire.coach.dashboard', [
+            'links' => $links,
+            'code' => CoachProfile::forCoach($this->user())->code,
+        ])->title(__('app.coach.dashboard'));
     }
 }

@@ -4,7 +4,7 @@
     <x-ui.alert type="info">{{ __('app.coach.consent_note') }}</x-ui.alert>
 
     @if ($links->isEmpty())
-        <x-ui.empty :title="__('app.coach.no_clients')" icon="user">{{ __('app.coach.no_clients_hint', ['email' => auth()->user()->email]) }}</x-ui.empty>
+        <x-ui.empty :title="__('app.coach.no_clients')" icon="user">{{ __('app.coach.no_clients_hint', ['email' => auth()->user()->email, 'code' => $code]) }}</x-ui.empty>
     @else
         <div class="grid gap-3 sm:grid-cols-2">
             @foreach ($links as $link)

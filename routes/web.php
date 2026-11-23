@@ -56,6 +56,7 @@ Route::middleware(['auth:web', 'active', 'role:member,web', 'portal:member'])
             Route::get('/reports/{report}/download', ReportDownloadController::class)->name('reports.download');
             Route::get('/safety', Livewire\Safety\Rescreen::class)->name('safety');
             Route::get('/settings', Livewire\Settings\Profile::class)->name('settings');
+            Route::get('/coach', Livewire\MyCoach\Show::class)->name('coach');
         });
     });
 
@@ -70,6 +71,7 @@ Route::middleware(['auth:web', 'active', 'role:coach,web', 'portal:coach'])
     ->group(function (): void {
         Route::get('/', Livewire\Coach\Dashboard::class)->name('dashboard');
         Route::get('/clients/{client}', Livewire\Coach\ClientShow::class)->name('clients.show');
+        Route::get('/profile', Livewire\Coach\Profile::class)->name('profile');
     });
 
 /* Admin lives in the Filament panel at /admin (App\Providers\Filament\AdminPanelProvider). */

@@ -11,6 +11,7 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -138,6 +139,32 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(CoachClientLink::class, 'client_id');
     }
 
+    /** Coach-only: public profile shown to linked members. */
+    public function coachProfile(): HasOne
+    {
+        return $this->hasOne(CoachProfile::class);
+    }
+
+    /** Member → coaches holding active, consented links. */
+    public function coaches(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'coach_client_links', 'client_id', 'coach_id')
+            ->withPivot(['id', 'scopes', 'consent_granted_at'])
+            ->wherePivotNotNull('consent_granted_at')
+            ->wherePivotNull('revoked_at')
+            ->withTimestamps();
+    }
+
+    /** Coach → members who granted active, consented access. */
+    public function clients(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'coach_client_links', 'coach_id', 'client_id')
+            ->withPivot(['id', 'scopes', 'consent_granted_at'])
+            ->wherePivotNotNull('consent_granted_at')
+            ->wherePivotNull('revoked_at')
+            ->withTimestamps();
+    }
+
     /* ---------------------------------------------------------------
      | Portals & roles (single-role-per-account model kept from core)
      |--------------------------------------------------------------- */
@@ -191,6 +218,12 @@ class User extends Authenticatable implements FilamentUser
     public function scopeByRole(Builder $query, string $role): void
     {
         $query->whereHas('roles', fn ($roles) => $roles->where('name', $role)->where('guard_name', 'web'));
+    }
+
+    /** Approved (active) accounts holding the coach role. */
+    public function scopeEligibleCoaches(Builder $query): void
+    {
+        $query->byRole(self::ROLE_COACH)->active();
     }
 
     /* ---------------------------------------------------------------

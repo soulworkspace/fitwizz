@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Livewire\Settings;
 
+use App\Actions\Coach\LinkCoach;
+use App\Actions\Coach\UnlinkCoach;
+use App\Http\Requests\Coach\LinkCoachRequest;
 use App\Livewire\Concerns\InteractsWithUser;
 use App\Models\CoachClientLink;
-use App\Models\User;
+use DomainException;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 /** Member-side consent management: grant / revoke a coach's read access per scope. */
@@ -17,49 +19,41 @@ final class CoachAccess extends Component
 {
     use InteractsWithUser;
 
-    public string $coach_email = '';
+    /** Coach email or coach code. */
+    public string $identifier = '';
 
     /** @var list<string> */
     public array $scopes = ['plans', 'logs', 'progress'];
 
-    public function grant(): void
+    public function grant(LinkCoach $action): void
     {
-        $this->validate([
-            'coach_email' => ['required', 'email', 'max:255'],
-            'scopes' => ['required', 'array', 'min:1'],
-            'scopes.*' => ['distinct', Rule::in(CoachClientLink::SCOPES)],
-        ]);
-
         $member = $this->user();
-        $coach = User::query()->where('email', mb_strtolower(trim($this->coach_email)))->first();
+        Gate::forUser($member)->authorize('create', CoachClientLink::class);
 
-        if ($coach === null || ! $coach->isCoach() || ! $coach->is_active || $coach->id === $member->id) {
-            $this->addError('coach_email', __('app.coach_access.not_found'));
+        $this->validate(LinkCoachRequest::rulesFor($member), [], LinkCoachRequest::attributesFor());
+        $coach = $action->resolveCoach($this->identifier);
+
+        try {
+            $action->execute($member, $coach, $this->scopes);
+        } catch (DomainException $e) {
+            $this->addError('identifier', __($e->getMessage()));
 
             return;
         }
 
-        DB::transaction(function () use ($member, $coach): void {
-            $link = CoachClientLink::query()->where('coach_id', $coach->id)->where('client_id', $member->id)->first()
-                ?? new CoachClientLink();
-
-            // Consent fields are deliberately not mass-assignable.
-            $link->forceFill([
-                'coach_id' => $coach->id,
-                'client_id' => $member->id,
-                'scopes' => array_values(array_unique($this->scopes)),
-                'consent_granted_at' => now(),
-                'revoked_at' => null,
-            ])->save();
-        });
-
-        $this->reset('coach_email');
+        $this->reset('identifier');
         $this->toast(__('app.coach_access.granted', ['name' => $coach->name]));
     }
 
-    public function revoke(int $id): void
+    public function revoke(int $id, UnlinkCoach $action): void
     {
-        $this->user()->coachLinks()->whereKey($id)->update(['revoked_at' => now()]);
+        $link = $this->user()->coachLinks()->active()->find($id);
+        if ($link === null) {
+            return;
+        }
+
+        Gate::forUser($this->user())->authorize('delete', $link);
+        $action->execute($link);
         $this->toast(__('app.coach_access.revoked'));
     }
 
