@@ -2,9 +2,11 @@
 REM FITWISE setup (Windows). Requires PHP 8.2+ and Composer; Node.js is optional.
 cd /d "%~dp0"
 
-echo [1/6] Installing the PDF engine (mpdf/mpdf) - needs internet once...
-call composer update mpdf/mpdf --with-all-dependencies --no-interaction
-if errorlevel 1 echo WARNING: mpdf not installed. Everything works except PDF export.
+echo [1/6] Installing the PDF engine (spatie/browsershot + puppeteer) - needs internet once...
+call composer install --no-interaction
+set PUPPETEER_SKIP_DOWNLOAD=true
+call npm install --no-audit --no-fund
+if errorlevel 1 echo WARNING: PDF engine not installed. Everything works except PDF export.
 
 if not exist .env copy .env.example .env >nul
 if not exist database\database.sqlite type nul > database\database.sqlite

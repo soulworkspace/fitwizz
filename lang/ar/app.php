@@ -195,7 +195,7 @@ return [
     ],
 
     'reports' => [
-        'pdf_missing' => 'محرّك PDF غير مثبّت. نفّذ: composer require mpdf/mpdf', 
+        'pdf_missing' => 'محرّك PDF غير متاح. نفّذ: composer require spatie/browsershot && npm install puppeteer (يتطلب Node.js وChrome).', 
         'subtitle' => 'تقارير PDF مؤرّخة يمكنك حفظها أو مشاركتها مع مدرّب أو طبيب.',
         'new' => 'تقرير جديد', 'language' => 'اللغة', 'generate' => 'إنشاء PDF', 'generating' => 'جارٍ الإنشاء…',
         'contents' => 'يتضمن الملف الشخصي والهدف وخط الأساس للسلامة والخطة الأسبوعية والكارديو والتغذية والترطيب والتوعية بالمكمّلات والتعافي وسجل التمارين وموعد المراجعة.',

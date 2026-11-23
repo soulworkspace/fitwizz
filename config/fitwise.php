@@ -30,6 +30,16 @@ return [
         ],
     ],
 
+    // PDF reports via spatie/browsershot (headless Chrome). Leave paths empty to auto-detect.
+    'pdf' => [
+        'chrome_path' => env('PDF_CHROME_PATH'),
+        'node_binary' => env('PDF_NODE_BINARY'),
+        'npm_binary' => env('PDF_NPM_BINARY'),
+        'no_sandbox' => (bool) env('PDF_NO_SANDBOX', false), // true when running as root (Docker/Linux)
+        'timeout' => (int) env('PDF_TIMEOUT', 60),
+        'font_stack' => "'Noto Naskh Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'DejaVu Sans', Arial, sans-serif",
+    ],
+
     // Demo accounts created by DemoSeeder (local / staging only).
     'demo' => [
         'enabled' => (bool) env('FITWISE_DEMO', env('APP_ENV') !== 'production'),

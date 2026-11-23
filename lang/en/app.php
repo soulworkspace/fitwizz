@@ -195,7 +195,7 @@ return [
     ],
 
     'reports' => [
-        'pdf_missing' => 'PDF engine not installed. Run: composer require mpdf/mpdf', 
+        'pdf_missing' => 'PDF engine unavailable. Run: composer require spatie/browsershot && npm install puppeteer (needs Node.js + Chrome).', 
         'subtitle' => 'Dated PDF reports you can save or share with a coach or clinician.',
         'new' => 'New report', 'language' => 'Language', 'generate' => 'Generate PDF', 'generating' => 'Generating…',
         'contents' => 'Includes profile, goal, safety baseline, weekly plan, cardio, nutrition & hydration, supplement education, recovery, workout log and review date.',

@@ -4,12 +4,17 @@
     <meta charset="utf-8">
     <title>{{ $s['title'] }}</title>
     <style>
-        body { font-family: dejavusans; font-size: 9.5pt; color: #1e293b; line-height: 1.5; }
+        @page { size: A4; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { font-family: {!! config('fitwise.pdf.font_stack') !!}; font-size: 9.5pt; margin: 0; color: #1e293b; line-height: 1.5; }
         h1 { font-size: 18pt; color: #047857; margin: 0 0 2mm; }
         h2 { font-size: 12pt; color: #065f46; border-bottom: 0.4mm solid #a7f3d0; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
         h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm; color: #0f172a; }
         .muted { color: #64748b; font-size: 8.5pt; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; page-break-inside: auto; }
+        tr, .box, .warn { page-break-inside: avoid; }
+        thead { display: table-header-group; }
+        h2, h3 { page-break-after: avoid; }
         th { background: #ecfdf5; color: #065f46; font-weight: bold; font-size: 8.5pt; padding: 1.5mm 2mm; border: 0.2mm solid #d1fae5; text-align: {{ $s['dir'] === 'rtl' ? 'right' : 'left' }}; }
         td { padding: 1.5mm 2mm; border: 0.2mm solid #e2e8f0; vertical-align: top; text-align: {{ $s['dir'] === 'rtl' ? 'right' : 'left' }}; }
         .kv td.k { width: 38%; color: #475569; background: #f8fafc; }
@@ -19,7 +24,7 @@
         .referral { background: #fee2e2; color: #991b1b; }
         .box { border: 0.3mm solid #e2e8f0; background: #f8fafc; padding: 3mm; margin: 2mm 0; }
         .warn { border: 0.3mm solid #fecaca; background: #fef2f2; color: #991b1b; padding: 3mm; margin: 2mm 0; }
-        .ltr { direction: ltr; }
+        .ltr { direction: ltr; unicode-bidi: embed; }
     </style>
 </head>
 <body>

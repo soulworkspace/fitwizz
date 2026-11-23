@@ -16,10 +16,9 @@ use App\Services\Education\SupplementEducationService;
 use App\Services\Progress\ConsistencyService;
 use Carbon\CarbonImmutable;
 use DomainException;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Mpdf\Mpdf;
-use Mpdf\Output\Destination;
+use Spatie\Browsershot\Browsershot;
+use Throwable;
 
 /**
  * Dated, reproducible PDF: the snapshot (already translated) is stored with the file,
@@ -36,7 +35,7 @@ final class ReportGenerator
     /** @throws DomainException message is a translation key */
     public function generate(User $user, ?string $locale = null): Report
     {
-        if (! class_exists(Mpdf::class)) {
+        if (! class_exists(Browsershot::class)) {
             throw new DomainException('app.reports.pdf_missing');
         }
 
@@ -164,31 +163,52 @@ final class ReportGenerator
         ];
     }
 
+    /**
+     * Headless Chrome (Browsershot): native Arabic shaping + bidi. Direction comes from
+     * <html dir> and the PDF title from <title> (the view already sets both from $locale/$title).
+     *
+     * @throws DomainException when Node/Chrome are unavailable or rendering fails
+     */
     private function render(string $html, string $locale, string $title): string
     {
-        $tmp = storage_path('framework/cache/mpdf');
-        File::ensureDirectoryExists($tmp);
+        $cfg = config('fitwise.pdf');
+        $dir = $locale === 'ar' ? 'rtl' : 'ltr';
+        $footer = sprintf(
+            '<div dir="%s" style="width:100%%;font-size:8px;color:#64748b;text-align:center;font-family:%s;">'
+            . 'FITWISE | <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+            $dir,
+            e($cfg['font_stack']),
+        );
 
-        $mpdf = new Mpdf([
-            'mode' => 'utf-8',
-            'format' => 'A4',
-            'tempDir' => $tmp,
-            'default_font' => 'dejavusans',
-            'margin_top' => 14,
-            'margin_bottom' => 16,
-            'margin_left' => 12,
-            'margin_right' => 12,
-            'autoScriptToLang' => true,
-            'autoLangToFont' => true,
-        ]);
-        $mpdf->SetTitle($title);
-        $mpdf->SetAuthor('FITWISE');
-        if ($locale === 'ar') {
-            $mpdf->SetDirectionality('rtl');
+        $shot = Browsershot::html($html)
+            ->format('A4')
+            ->margins(14, 12, 16, 12, 'mm') // top, right, bottom, left — same as before
+            ->showBackground()
+            ->showBrowserHeaderAndFooter()
+            ->headerHtml('<span></span>')
+            ->footerHtml($footer)
+            ->waitUntilNetworkIdle()
+            ->timeout((int) $cfg['timeout']);
+
+        if ($cfg['chrome_path']) {
+            $shot->setChromePath($cfg['chrome_path']);
         }
-        $mpdf->SetFooter('FITWISE | {PAGENO} / {nbpg}');
-        $mpdf->WriteHTML($html);
+        if ($cfg['node_binary']) {
+            $shot->setNodeBinary($cfg['node_binary']);
+        }
+        if ($cfg['npm_binary']) {
+            $shot->setNpmBinary($cfg['npm_binary']);
+        }
+        if ($cfg['no_sandbox']) {
+            $shot->noSandbox();
+        }
 
-        return $mpdf->Output('', Destination::STRING_RETURN);
+        try {
+            return $shot->pdf();
+        } catch (Throwable $e) {
+            report($e);
+
+            throw new DomainException('app.reports.pdf_missing', previous: $e);
+        }
     }
 }
