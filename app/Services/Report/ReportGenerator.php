@@ -16,8 +16,10 @@ use App\Services\Education\SupplementEducationService;
 use App\Services\Progress\ConsistencyService;
 use Carbon\CarbonImmutable;
 use DomainException;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Spatie\Browsershot\Browsershot;
+use Mpdf\Mpdf;
+use Mpdf\Output\Destination;
 use Throwable;
 
 /**
@@ -32,11 +34,11 @@ final class ReportGenerator
         private readonly ConsistencyService $consistency,
     ) {}
 
-    /** @throws DomainException message is a translation key */
+    /** @throws DomainException */
     public function generate(User $user, ?string $locale = null): Report
     {
-        if (! class_exists(Browsershot::class)) {
-            throw new DomainException('app.reports.pdf_missing');
+        if (! class_exists(Mpdf::class)) {
+            throw new DomainException('مكتبة mPDF غير موجودة في مجلد vendor/mpdf. يرجى رفع مجلد vendor كاملاً إلى الاستضافة.');
         }
 
         $locale = in_array($locale ?? $user->locale, ['ar', 'en'], true) ? ($locale ?? $user->locale) : 'ar';
@@ -164,51 +166,47 @@ final class ReportGenerator
     }
 
     /**
-     * Headless Chrome (Browsershot): native Arabic shaping + bidi. Direction comes from
-     * <html dir> and the PDF title from <title> (the view already sets both from $locale/$title).
+     * Pure-PHP mPDF renderer: works out-of-the-box on shared hosting (cPanel) with Arabic RTL shaping.
      *
-     * @throws DomainException when Node/Chrome are unavailable or rendering fails
+     * @throws DomainException when PDF rendering fails
      */
     private function render(string $html, string $locale, string $title): string
     {
-        $cfg = config('fitwizz.pdf');
+        $tempDir = storage_path('app/mpdf-temp');
+        File::ensureDirectoryExists($tempDir);
+
         $dir = $locale === 'ar' ? 'rtl' : 'ltr';
-        $footer = sprintf(
-            '<div dir="%s" style="width:100%%;font-size:8px;color:#64748b;text-align:center;font-family:%s;">'
-            . 'FITWIZZ | <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
-            $dir,
-            e($cfg['font_stack']),
-        );
-
-        $shot = Browsershot::html($html)
-            ->format('A4')
-            ->margins(14, 12, 16, 12, 'mm') // top, right, bottom, left — same as before
-            ->showBackground()
-            ->showBrowserHeaderAndFooter()
-            ->headerHtml('<span></span>')
-            ->footerHtml($footer)
-            ->waitUntilNetworkIdle()
-            ->timeout((int) $cfg['timeout']);
-
-        if ($cfg['chrome_path']) {
-            $shot->setChromePath($cfg['chrome_path']);
-        }
-        if ($cfg['node_binary']) {
-            $shot->setNodeBinary($cfg['node_binary']);
-        }
-        if ($cfg['npm_binary']) {
-            $shot->setNpmBinary($cfg['npm_binary']);
-        }
-        if ($cfg['no_sandbox']) {
-            $shot->noSandbox();
-        }
 
         try {
-            return $shot->pdf();
+            $mpdf = new Mpdf([
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'margin_top' => 14,
+                'margin_right' => 12,
+                'margin_bottom' => 16,
+                'margin_left' => 12,
+                'tempDir' => $tempDir,
+            ]);
+
+            $mpdf->SetTitle($title);
+            $mpdf->SetDirectionality($dir);
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
+
+            $mpdf->SetHTMLFooter(sprintf(
+                '<div dir="%s" style="width:100%%;font-size:8px;color:#64748b;text-align:center;">'
+                . 'FITWIZZ | {PAGENO} / {nbpg}</div>',
+                $dir,
+            ));
+
+            $mpdf->WriteHTML($html);
+
+            return $mpdf->Output('', Destination::STRING_RETURN);
         } catch (Throwable $e) {
             report($e);
 
-            throw new DomainException('app.reports.pdf_missing', previous: $e);
+            throw new DomainException('خطأ في إنشاء PDF: ' . $e->getMessage(), previous: $e);
         }
     }
 }

@@ -16,7 +16,8 @@
         "laravel/framework": "^11.31",
         "laravel/tinker": "^2.9",
         "livewire/livewire": "^3.5",
-        "spatie/browsershot": "^5.5",
+        "mpdf/mpdf": "^8.2.2",
+        "mpdf/qrcode": "^1.2",
         "spatie/laravel-permission": "6.10",
         "spatie/laravel-sluggable": "^3.7"
     },

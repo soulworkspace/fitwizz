@@ -4775,8 +4775,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-23T14:34:09+00:00",
-            "published-time": "2026-11-23T14:34:23+00:00"
+            "time": "2026-11-23T14:34:09+00:00"
         },
         {
             "name": "spatie/color",
@@ -5158,8 +5157,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-06-22T07:55:44+00:00",
-            "published-time": "2026-06-22T07:55:53+00:00"
+            "time": "2026-06-22T07:55:44+00:00"
         },
         {
             "name": "symfony/clock",
@@ -10548,5 +10546,5 @@
         "php": "^8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }

@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,7 +23,6 @@ class AppServiceProvider extends ServiceProvider
     {
         $strict = ! $this->app->isProduction();
 
-        // N+1 detection in dev: logged, never fatal for the user.
         Model::preventLazyLoading($strict);
         Model::handleLazyLoadingViolationUsing(static function (Model $model, string $relation): void {
             logger()->warning('N+1 lazy load: ' . $model::class . "::{$relation}");
@@ -31,7 +32,17 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(static fn () => Password::min(8)->letters()->numbers());
 
         if ($this->app->isProduction()) {
+            URL::forceRootUrl(config('app.url'));
             URL::forceScheme('https');
+
+            Livewire::setUpdateRoute(static function ($handle) {
+                return Route::post('/livewire/update', $handle)
+                    ->middleware('web');
+            });
+
+            Livewire::setScriptRoute(static function ($handle) {
+                return Route::get('/livewire/livewire.js', $handle);
+            });
         }
 
         Vite::prefetch(concurrency: 3);
