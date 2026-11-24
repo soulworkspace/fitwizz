@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CoachProfile extends Model
 {
@@ -14,10 +15,11 @@ class CoachProfile extends Model
 
     private const CODE_LENGTH = 8;
 
-    /** `code` and `user_id` are system-assigned and never mass-assignable. */
+    /** `code`, `user_id` and rating stats are system-assigned and never mass-assignable. */
     protected $fillable = [
         'headline', 'specialties', 'certifications', 'years_experience',
         'availability', 'location', 'accepting_clients', 'show_contact',
+        'city', 'address', 'latitude', 'longitude', 'google_maps_url',
     ];
 
     protected function casts(): array
@@ -28,12 +30,22 @@ class CoachProfile extends Model
             'years_experience' => 'integer',
             'accepting_clients' => 'boolean',
             'show_contact' => 'boolean',
+            'latitude' => 'float',
+            'longitude' => 'float',
+            'rating_avg' => 'float',
+            'reviews_count' => 'integer',
         ];
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Reviews are keyed by the coach's user id. */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(CoachReview::class, 'coach_id', 'user_id');
     }
 
     /** Returns the coach's profile, creating it (with a fresh code) on first access. */
@@ -65,5 +77,61 @@ class CoachProfile extends Model
         } while (static::query()->where('code', $code)->exists());
 
         return $code;
+    }
+
+    /* ---------------------------------------------------------------
+     | Ratings
+     |--------------------------------------------------------------- */
+
+    public static function recalculateRatingFor(int $coachId): void
+    {
+        $stats = CoachReview::query()->where('coach_id', $coachId)->visible()
+            ->selectRaw('COUNT(*) as c, COALESCE(AVG(rating), 0) as a')
+            ->first();
+
+        static::query()->where('user_id', $coachId)->update([
+            'reviews_count' => (int) ($stats->c ?? 0),
+            'rating_avg' => round((float) ($stats->a ?? 0), 2),
+        ]);
+    }
+
+    /* ---------------------------------------------------------------
+     | Location
+     |--------------------------------------------------------------- */
+
+    public function hasCoordinates(): bool
+    {
+        return $this->latitude !== null && $this->longitude !== null;
+    }
+
+    public function hasMapLocation(): bool
+    {
+        return $this->hasCoordinates() || filled($this->address) || filled($this->google_maps_url);
+    }
+
+    private function mapQuery(): string
+    {
+        return $this->hasCoordinates()
+            ? $this->latitude . ',' . $this->longitude
+            : trim(implode(', ', array_filter([$this->address, $this->city])));
+    }
+
+    /** Key-less Google Maps embed (interactive: pan / zoom / open in Maps). */
+    public function mapEmbedUrl(): ?string
+    {
+        $q = $this->mapQuery();
+
+        return $q === '' ? null : 'https://maps.google.com/maps?q=' . rawurlencode($q) . '&z=15&output=embed';
+    }
+
+    /** Turn-by-turn directions from the member's current position. */
+    public function directionsUrl(): ?string
+    {
+        $q = $this->mapQuery();
+        if ($q !== '') {
+            return 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($q);
+        }
+
+        return $this->google_maps_url ?: null;
     }
 }

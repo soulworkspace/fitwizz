@@ -40,4 +40,33 @@ return [
         'model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
     ],
 
+    // AI fitness assistant: "gemini" or "openai".
+    'assistant' => [
+        'provider' => env('ASSISTANT_PROVIDER', 'gemini'),
+    ],
+
+    'openai' => [
+        'key' => env('OPENAI_API_KEY'),
+        'model' => env('OPENAI_MODEL', 'gpt-4o-mini'),
+    ],
+
+    // Chargily Pay V2 (EDAHABIA / CIB). mode: test | live
+    'chargily' => [
+        'secret' => env('CHARGILY_SECRET_KEY'),
+        'mode' => env('CHARGILY_MODE', 'test'),
+    ],
+
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+    ],
+
+    // Video calls. Default public Jitsi; set JaaS keys (8x8.vc) or your own JITSI_DOMAIN for production.
+    'jitsi' => [
+        'domain' => env('JITSI_DOMAIN', 'meet.jit.si'),
+        'jaas_app_id' => env('JAAS_APP_ID'),
+        'jaas_key_id' => env('JAAS_KEY_ID'),
+        'jaas_private_key_path' => env('JAAS_PRIVATE_KEY_PATH'),
+    ],
+
 ];

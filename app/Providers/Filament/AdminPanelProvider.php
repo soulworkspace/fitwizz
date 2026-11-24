@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Resources\CoachReviewResource;
 use App\Filament\Resources\ExerciseResource;
 use App\Filament\Resources\SafetyScreeningResource;
 use App\Filament\Resources\SettingResource;
+use App\Filament\Resources\SubscriptionPlanResource;
+use App\Filament\Resources\SubscriptionResource;
 use App\Filament\Resources\UserResource;
 use App\Filament\Widgets\FitwizzStats;
 use Filament\Http\Middleware\Authenticate;
@@ -43,6 +46,9 @@ class AdminPanelProvider extends PanelProvider
                 UserResource::class,
                 SafetyScreeningResource::class,
                 ExerciseResource::class,
+                CoachReviewResource::class,
+                SubscriptionResource::class,
+                SubscriptionPlanResource::class,
                 SettingResource::class,
             ])
             ->pages([Pages\Dashboard::class])

@@ -33,7 +33,12 @@ class AppServiceProvider extends ServiceProvider
 
         if ($this->app->isProduction()) {
             URL::forceRootUrl(config('app.url'));
-            URL::forceScheme('https');
+
+            // Force https only when the site is really served over https (APP_URL=https://…).
+            // Otherwise `php artisan serve` (http://127.0.0.1:8000) gets https links it cannot answer.
+            if (str_starts_with((string) config('app.url'), 'https://')) {
+                URL::forceScheme('https');
+            }
 
             Livewire::setUpdateRoute(static function ($handle) {
                 return Route::post('/livewire/update', $handle)

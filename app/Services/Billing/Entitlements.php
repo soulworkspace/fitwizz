@@ -7,9 +7,10 @@ namespace App\Services\Billing;
 use App\Enums\Feature;
 use App\Enums\PlanStatus;
 use App\Exceptions\EntitlementException;
+use App\Models\AiChatMessage;
 use App\Models\User;
 
-/** Freemium / Premium / Coach gates, driven by config/fitwizz.php. */
+/** Freemium / Premium (Pro) / Coach gates, driven by config/fitwizz.php. */
 final class Entitlements
 {
     public function allows(User $user, Feature $feature): bool
@@ -50,7 +51,39 @@ final class Entitlements
         }
     }
 
-    /** @return array{features?: list<string>, plan_generations_per_week?: int|null} */
+    /** Daily AI questions allowed; null = unlimited. */
+    public function assistantDailyLimit(User $user): ?int
+    {
+        if ($this->allows($user, Feature::UnlimitedAssistant)) {
+            return null;
+        }
+
+        return (int) ($this->tierConfig($user)['assistant_daily_limit'] ?? 5);
+    }
+
+    /** Questions still available today; null = unlimited. */
+    public function assistantRemaining(User $user): ?int
+    {
+        $limit = $this->assistantDailyLimit($user);
+        if ($limit === null) {
+            return null;
+        }
+
+        $used = $user->aiChatMessages()
+            ->where('role', AiChatMessage::ROLE_USER)
+            ->where('created_at', '>=', now()->startOfDay())
+            ->count();
+
+        return max(0, $limit - $used);
+    }
+
+    /** Days of biometric history visible (charts); Pro sees the long range. */
+    public function biometricHistoryDays(User $user): int
+    {
+        return $this->allows($user, Feature::BiometricAnalytics) ? 90 : 7;
+    }
+
+    /** @return array{features?: list<string>, plan_generations_per_week?: int|null, assistant_daily_limit?: int|null} */
     private function tierConfig(User $user): array
     {
         return (array) config('fitwizz.tiers.' . $user->effectiveTier()->value, []);

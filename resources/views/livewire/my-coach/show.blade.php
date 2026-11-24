@@ -34,10 +34,18 @@
                             <x-ui.badge color="amber">{{ __('app.my_coach.not_accepting') }}</x-ui.badge>
                         @endif
                         <x-ui.badge>{{ __('app.my_coach.linked_since') }} <span dir="ltr">{{ $link->consent_granted_at->format('Y-m-d') }}</span></x-ui.badge>
+                        @if (($p?->reviews_count ?? 0) > 0)
+                            <x-ui.badge color="amber"><span dir="ltr">★ {{ number_format($p->rating_avg, 1) }}</span> · {{ trans_choice('pro.reviews.count', $p->reviews_count, ['n' => $p->reviews_count]) }}</x-ui.badge>
+                        @endif
                     </div>
                 </div>
 
-                <div class="flex w-full gap-2 sm:w-auto">
+                <div class="flex w-full flex-wrap gap-2 sm:w-auto">
+                    @if ($coach->is_active)
+                        <x-ui.button class="flex-1 sm:flex-none" :href="route('member.chat', $coach)">
+                            <x-ui.icon name="chat" class="h-4 w-4" /> {{ __('pro.chat.message_coach') }}
+                        </x-ui.button>
+                    @endif
                     <x-ui.button variant="secondary" class="flex-1 sm:flex-none" x-on:click="document.getElementById('link-coach')?.scrollIntoView({ behavior: 'smooth' })">
                         <x-ui.icon name="swap" class="h-4 w-4" /> {{ __('app.my_coach.change') }}
                     </x-ui.button>
@@ -92,6 +100,41 @@
                 @endif
             </dl>
 
+            {{-- Location / map --}}
+            @if ($p?->hasMapLocation())
+                <div class="mt-5 border-t border-slate-100 pt-4">
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <x-ui.icon name="map" class="h-4 w-4" /> {{ __('pro.coach_location.title') }}
+                        </h3>
+                        <div class="flex gap-2">
+                            @if ($p->directionsUrl())
+                                <x-ui.button :href="$p->directionsUrl()" :navigate="false" target="_blank" rel="noopener" class="!py-2">
+                                    <x-ui.icon name="navigation" class="h-4 w-4" /> {{ __('pro.coach_location.directions') }}
+                                </x-ui.button>
+                            @endif
+                            @if ($p->google_maps_url)
+                                <x-ui.button variant="secondary" :href="$p->google_maps_url" :navigate="false" target="_blank" rel="noopener" class="!py-2">{{ __('pro.coach_location.open_maps') }}</x-ui.button>
+                            @endif
+                        </div>
+                    </div>
+                    @if ($p->address || $p->city)
+                        <p class="mb-2 text-sm text-slate-700">{{ collect([$p->address, $p->city])->filter()->implode('، ') }}</p>
+                    @endif
+                    @if ($p->mapEmbedUrl())
+                        <div x-data="{ show: false }" class="overflow-hidden rounded-2xl ring-1 ring-slate-200">
+                            <template x-if="show">
+                                <iframe src="{{ $p->mapEmbedUrl() }}" class="h-64 w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="map"></iframe>
+                            </template>
+                            <button type="button" x-show="! show" x-on:click="show = true"
+                                    class="flex h-40 w-full items-center justify-center gap-2 bg-gradient-to-br from-brand-50 to-sky-50 text-sm font-semibold text-brand-700">
+                                <x-ui.icon name="map" class="h-5 w-5" /> {{ __('pro.coach_location.open_maps') }}
+                            </button>
+                        </div>
+                    @endif
+                </div>
+            @endif
+
             {{-- Contact --}}
             <div class="mt-5 border-t border-slate-100 pt-4">
                 <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ __('app.my_coach.contact') }}</h3>
@@ -116,6 +159,11 @@
             <div class="mt-4 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-600">
                 <span class="font-semibold text-slate-700">{{ __('app.my_coach.shared') }}:</span>
                 {{ collect($link->scopes)->map(fn ($s) => __('app.coach_access.scope.' . $s))->implode('، ') }}
+            </div>
+
+            {{-- Rating & review --}}
+            <div class="mt-4">
+                <livewire:my-coach.review :coach-id="$coach->id" :key="'review-' . $coach->id" />
             </div>
         </x-ui.card>
     @endforeach

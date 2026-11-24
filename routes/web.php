@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\ChatImageController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\PaymentReceiptController;
+use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\ReportDownloadController;
 use App\Livewire;
 use Illuminate\Support\Facades\Auth;
@@ -57,6 +60,12 @@ Route::middleware(['auth:web', 'active', 'role:member,web', 'portal:member'])
             Route::get('/safety', Livewire\Safety\Rescreen::class)->name('safety');
             Route::get('/settings', Livewire\Settings\Profile::class)->name('settings');
             Route::get('/coach', Livewire\MyCoach\Show::class)->name('coach');
+
+            // Pro & health features
+            Route::get('/health', Livewire\Health\Tracker::class)->name('health');
+            Route::get('/assistant', Livewire\Assistant\Chat::class)->name('assistant');
+            Route::get('/upgrade', Livewire\Billing\Upgrade::class)->name('upgrade');
+            Route::get('/chat/{peer?}', Livewire\Chat\Room::class)->middleware('feature:coach_chat')->name('chat');
         });
     });
 
@@ -72,7 +81,21 @@ Route::middleware(['auth:web', 'active', 'role:coach,web', 'portal:coach'])
         Route::get('/', Livewire\Coach\Dashboard::class)->name('dashboard');
         Route::get('/clients/{client}', Livewire\Coach\ClientShow::class)->name('clients.show');
         Route::get('/profile', Livewire\Coach\Profile::class)->name('profile');
+        Route::get('/chat/{peer}', Livewire\Chat\Room::class)->name('chat');
     });
+
+/*
+|--------------------------------------------------------------------------
+| 5. Chat media, payment receipts & payment webhooks
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth:web', 'active'])->group(function (): void {
+    Route::get('/chat/media/{message}', ChatImageController::class)->name('chat.image');
+    Route::get('/billing/receipts/{subscription}', PaymentReceiptController::class)->name('admin.receipts.show');
+});
+
+Route::post('/webhooks/chargily', [PaymentWebhookController::class, 'chargily'])->middleware('throttle:60,1')->name('webhooks.chargily');
+Route::post('/webhooks/stripe', [PaymentWebhookController::class, 'stripe'])->middleware('throttle:60,1')->name('webhooks.stripe');
 
 /* Admin lives in the Filament panel at /admin (App\Providers\Filament\AdminPanelProvider). */
 

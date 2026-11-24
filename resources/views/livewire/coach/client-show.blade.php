@@ -1,5 +1,6 @@
 <div class="space-y-5">
     <x-ui.page-header :title="$client->name" :subtitle="__('app.coach.read_only')">
+        <x-ui.button :href="route('coach.chat', $client)"><x-ui.icon name="chat" class="h-4 w-4" /> {{ __('pro.chat.message_client') }}</x-ui.button>
         <x-ui.button variant="secondary" :href="route('coach.dashboard')">{{ __('app.actions.back') }}</x-ui.button>
     </x-ui.page-header>
 

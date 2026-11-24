@@ -166,6 +166,60 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /* ---------------------------------------------------------------
+     | Pro features: reviews, billing, biometrics, AI assistant
+     |--------------------------------------------------------------- */
+
+    /** Coach-only: reviews received from members. */
+    public function coachReviews(): HasMany
+    {
+        return $this->hasMany(CoachReview::class, 'coach_id');
+    }
+
+    /** Member: reviews written about coaches. */
+    public function writtenReviews(): HasMany
+    {
+        return $this->hasMany(CoachReview::class, 'member_id');
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function activeSubscription(): HasOne
+    {
+        return $this->hasOne(Subscription::class)->ofMany(
+            ['ends_at' => 'max'],
+            fn ($q) => $q->where('status', 'active')->where('ends_at', '>', now()),
+        );
+    }
+
+    public function bloodPressureReadings(): HasMany
+    {
+        return $this->hasMany(BloodPressureReading::class);
+    }
+
+    public function sleepLogs(): HasMany
+    {
+        return $this->hasMany(SleepLog::class);
+    }
+
+    public function waterIntakes(): HasMany
+    {
+        return $this->hasMany(WaterIntake::class);
+    }
+
+    public function aiChatMessages(): HasMany
+    {
+        return $this->hasMany(AiChatMessage::class);
+    }
+
+    public function isPro(): bool
+    {
+        return $this->effectiveTier() !== PlanTier::Free;
+    }
+
+    /* ---------------------------------------------------------------
      | Portals & roles (single-role-per-account model kept from core)
      |--------------------------------------------------------------- */
 

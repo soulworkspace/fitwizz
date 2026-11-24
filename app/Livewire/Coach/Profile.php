@@ -39,6 +39,16 @@ final class Profile extends Component
 
     public bool $show_contact = true;
 
+    public string $city = '';
+
+    public string $address = '';
+
+    public ?string $latitude = null;
+
+    public ?string $longitude = null;
+
+    public string $google_maps_url = '';
+
     public function mount(): void
     {
         $user = $this->user();
@@ -54,6 +64,11 @@ final class Profile extends Component
         $this->whatsapp = (string) $user->whatsapp;
         $this->accepting_clients = $p->accepting_clients;
         $this->show_contact = $p->show_contact;
+        $this->city = (string) $p->city;
+        $this->address = (string) $p->address;
+        $this->latitude = $p->latitude !== null ? (string) $p->latitude : null;
+        $this->longitude = $p->longitude !== null ? (string) $p->longitude : null;
+        $this->google_maps_url = (string) $p->google_maps_url;
     }
 
     public function save(): void
@@ -69,6 +84,11 @@ final class Profile extends Component
             'whatsapp' => ['nullable', 'string', 'max:20', 'regex:/^\+?[0-9\s\-]{6,20}$/'],
             'accepting_clients' => ['boolean'],
             'show_contact' => ['boolean'],
+            'city' => ['nullable', 'string', 'max:80'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
+            'google_maps_url' => ['nullable', 'url:https', 'max:500', 'regex:#^https://(www\.)?(google\.[a-z.]+/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl/maps)#i'],
         ], [], $this->validationAttributes());
 
         $user = $this->user();
@@ -83,6 +103,11 @@ final class Profile extends Component
                 'location' => $data['location'] ?: null,
                 'accepting_clients' => $data['accepting_clients'],
                 'show_contact' => $data['show_contact'],
+                'city' => $data['city'] ?: null,
+                'address' => $data['address'] ?: null,
+                'latitude' => filled($data['latitude']) ? round((float) $data['latitude'], 7) : null,
+                'longitude' => filled($data['longitude']) ? round((float) $data['longitude'], 7) : null,
+                'google_maps_url' => $data['google_maps_url'] ?: null,
             ]);
 
             $user->update(['bio' => $data['bio'] ?: null, 'whatsapp' => $data['whatsapp'] ?: null]);
@@ -104,13 +129,19 @@ final class Profile extends Component
     {
         return collect(['headline', 'specialties', 'certifications', 'years_experience', 'availability', 'location', 'bio', 'whatsapp'])
             ->mapWithKeys(fn (string $f): array => [$f => __('app.coach_profile.' . $f)])
+            ->merge(collect(['city', 'address', 'latitude', 'longitude', 'google_maps_url'])
+                ->mapWithKeys(fn (string $f): array => [$f => __('pro.coach_location.' . $f)]))
             ->all();
     }
 
     public function render(): View
     {
+        $profile = CoachProfile::forCoach($this->user());
+
         return view('livewire.coach.profile', [
-            'code' => CoachProfile::forCoach($this->user())->code,
+            'code' => $profile->code,
+            'profile' => $profile,
+            'reviews' => $profile->reviews()->visible()->with('member:id,name')->latest()->limit(10)->get(),
         ])->title(__('app.coach_profile.title'));
     }
 }

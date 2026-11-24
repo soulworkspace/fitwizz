@@ -16,18 +16,35 @@ return [
 
     // Freemium / Premium / Coach hooks (App\Services\Billing\Entitlements).
     'tiers' => [
+        // "Free" = basic plan, simple daily tracking, a few AI questions per day.
         'free' => [
             'features' => ['pdf_export'],
             'plan_generations_per_week' => 1,
+            'assistant_daily_limit' => (int) env('FITWIZZ_FREE_AI_PER_DAY', 5),
         ],
+        // "Pro" (stored as `premium`): everything below is unlocked.
         'premium' => [
-            'features' => ['pdf_export', 'advanced_splits', 'unlimited_regeneration', 'progress_analytics'],
+            'features' => [
+                'pdf_export', 'advanced_splits', 'unlimited_regeneration', 'progress_analytics',
+                'coach_chat', 'video_calls', 'unlimited_assistant', 'biometric_analytics', 'detailed_reports',
+            ],
             'plan_generations_per_week' => null,
         ],
         'coach' => [
-            'features' => ['pdf_export', 'advanced_splits', 'unlimited_regeneration', 'progress_analytics', 'coach_dashboard'],
+            'features' => [
+                'pdf_export', 'advanced_splits', 'unlimited_regeneration', 'progress_analytics', 'coach_dashboard',
+                'coach_chat', 'video_calls', 'unlimited_assistant', 'biometric_analytics', 'detailed_reports',
+            ],
             'plan_generations_per_week' => null,
         ],
+    ],
+
+    // Manual transfers (CCP / BaridiMob). A method is hidden while its account is empty.
+    'manual_payment' => [
+        'account_name' => env('PAYMENT_ACCOUNT_NAME'),
+        'ccp_account' => env('PAYMENT_CCP_ACCOUNT'),
+        'ccp_key' => env('PAYMENT_CCP_KEY'),
+        'baridimob_rip' => env('PAYMENT_BARIDIMOB_RIP'),
     ],
 
     // PDF reports via spatie/browsershot (headless Chrome). Leave paths empty to auto-detect.

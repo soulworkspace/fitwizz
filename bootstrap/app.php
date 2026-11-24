@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Exceptions\EntitlementException;
 use App\Exceptions\SafetyGateException;
+use App\Http\Middleware\EnsureFeature;
 use App\Http\Middleware\EnsureOnboarded;
 use App\Http\Middleware\EnsureSinglePortalRole;
 use App\Http\Middleware\EnsureUserIsActive;
@@ -27,7 +28,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'portal' => EnsureSinglePortalRole::class,
             'role' => RoleMiddleware::class,
             'onboarded' => EnsureOnboarded::class,
+            'feature' => EnsureFeature::class,
         ]);
+        // Payment providers post here server-to-server (signature-verified in the controller).
+        $middleware->validateCsrfTokens(except: ['webhooks/*']);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
     })
