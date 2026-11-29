@@ -74,7 +74,7 @@ final class FitnessAssistant
         ]);
     }
 
-    private function profileContext(User $user): string
+    public function profileContext(User $user): string
     {
         $user->loadMissing(['profile', 'preference', 'primaryGoal', 'latestScreening', 'activePlan.days.items.exercise']);
         $lines = [];

@@ -22,5 +22,14 @@
             </div>
         </main>
     </div>
+
+    {{-- Voice-first AI coach: floating mic on every member page, kept alive across wire:navigate. --}}
+    @auth
+        @if (auth()->user()->isMember() && auth()->user()->isOnboarded())
+            @persist('voice-coach')
+                <livewire:voice.global-voice-coach />
+            @endpersist
+        @endif
+    @endauth
 </body>
 </html>

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AiMediaController;
 use App\Http\Controllers\ChatImageController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PaymentReceiptController;
@@ -66,6 +67,10 @@ Route::middleware(['auth:web', 'active', 'role:member,web', 'portal:member'])
             Route::get('/assistant', Livewire\Assistant\Chat::class)->name('assistant');
             Route::get('/upgrade', Livewire\Billing\Upgrade::class)->name('upgrade');
             Route::get('/chat/{peer?}', Livewire\Chat\Room::class)->middleware('feature:coach_chat')->name('chat');
+
+            // Multimodal AI coach
+            Route::get('/nutrition', Livewire\Nutrition\Tracker::class)->name('nutrition');
+            Route::get('/body-scan', Livewire\Body\ScanCamera::class)->name('body-scan');
         });
     });
 
@@ -92,6 +97,8 @@ Route::middleware(['auth:web', 'active', 'role:coach,web', 'portal:coach'])
 Route::middleware(['auth:web', 'active'])->group(function (): void {
     Route::get('/chat/media/{message}', ChatImageController::class)->name('chat.image');
     Route::get('/billing/receipts/{subscription}', PaymentReceiptController::class)->name('admin.receipts.show');
+    Route::get('/ai-media/{kind}/{id}/{field}', AiMediaController::class)
+        ->whereIn('kind', ['voice', 'meal', 'scan'])->whereNumber('id')->name('ai.media');
 });
 
 Route::post('/webhooks/chargily', [PaymentWebhookController::class, 'chargily'])->middleware('throttle:60,1')->name('webhooks.chargily');

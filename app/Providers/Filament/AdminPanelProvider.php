@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\AiCoachSettings;
+use App\Filament\Resources\AiVoiceLogResource;
+use App\Filament\Resources\BodyScanResource;
 use App\Filament\Resources\CoachReviewResource;
 use App\Filament\Resources\ExerciseResource;
+use App\Filament\Resources\MealLogResource;
 use App\Filament\Resources\SafetyScreeningResource;
 use App\Filament\Resources\SettingResource;
 use App\Filament\Resources\SubscriptionPlanResource;
@@ -49,9 +53,12 @@ class AdminPanelProvider extends PanelProvider
                 CoachReviewResource::class,
                 SubscriptionResource::class,
                 SubscriptionPlanResource::class,
+                AiVoiceLogResource::class,
+                MealLogResource::class,
+                BodyScanResource::class,
                 SettingResource::class,
             ])
-            ->pages([Pages\Dashboard::class])
+            ->pages([Pages\Dashboard::class, AiCoachSettings::class])
             ->widgets([
                 Widgets\AccountWidget::class,
                 FitwizzStats::class,

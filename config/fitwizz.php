@@ -21,6 +21,7 @@ return [
             'features' => ['pdf_export'],
             'plan_generations_per_week' => 1,
             'assistant_daily_limit' => (int) env('FITWIZZ_FREE_AI_PER_DAY', 5),
+            'ai_coach_daily_limit' => (int) env('FITWIZZ_FREE_VOICE_PER_DAY', 5), // voice commands + meal analyses
         ],
         // "Pro" (stored as `premium`): everything below is unlocked.
         'premium' => [

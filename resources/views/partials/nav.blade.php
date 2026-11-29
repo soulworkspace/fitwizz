@@ -16,6 +16,8 @@
         ['route' => 'member.chat', 'path' => '/member/chat', 'icon' => 'chat', 'label' => __('pro.nav.chat')],
         ['route' => 'member.assistant', 'path' => '/member/assistant', 'icon' => 'sparkles', 'label' => __('pro.nav.assistant')],
         ['route' => 'member.health', 'path' => '/member/health', 'icon' => 'heart', 'label' => __('pro.nav.health')],
+        ['route' => 'member.nutrition', 'path' => '/member/nutrition', 'icon' => 'utensils', 'label' => __('ai.nav.nutrition')],
+        ['route' => 'member.body-scan', 'path' => '/member/body-scan', 'icon' => 'camera', 'label' => __('ai.nav.body_scan')],
         ['route' => 'member.upgrade', 'path' => '/member/upgrade', 'icon' => 'star', 'label' => __('pro.nav.upgrade')],
         ['route' => 'member.learn', 'path' => '/member/learn', 'icon' => 'book', 'label' => __('app.nav.learn')],
         ['route' => 'member.reminders', 'path' => '/member/reminders', 'icon' => 'bell', 'label' => __('app.nav.reminders')],

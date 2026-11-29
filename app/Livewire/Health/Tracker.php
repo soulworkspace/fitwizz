@@ -13,6 +13,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 /** Daily biometrics: hydration counter, blood pressure (with alerts) and sleep / recovery, plus trend charts. */
@@ -52,6 +53,10 @@ final class Tracker extends Component
             $this->recovery = $last->recovery;
         }
     }
+
+    /** Voice coach saved water / sleep / pressure: just re-render. */
+    #[On('ai-data-saved')]
+    public function refreshFromVoice(): void {}
 
     private function today(): CarbonImmutable
     {

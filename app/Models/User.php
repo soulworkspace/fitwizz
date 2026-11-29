@@ -214,6 +214,21 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(AiChatMessage::class);
     }
 
+    public function aiVoiceLogs(): HasMany
+    {
+        return $this->hasMany(AiVoiceLog::class);
+    }
+
+    public function mealLogs(): HasMany
+    {
+        return $this->hasMany(MealLog::class);
+    }
+
+    public function bodyScans(): HasMany
+    {
+        return $this->hasMany(BodyScan::class);
+    }
+
     public function isPro(): bool
     {
         return $this->effectiveTier() !== PlanTier::Free;
